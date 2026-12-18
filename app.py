@@ -1,5 +1,7 @@
+
 import psutil
 from datetime import datetime
+
 
 def check_server_health():
     cpu = psutil.cpu_percent(interval=1)
@@ -17,5 +19,20 @@ def check_server_health():
     else:
         print("STATUS: HEALTHY")
 
+    # Individual CPU alert
+    if cpu > 80:
+        print("ALERT: CPU usage is critically high!")
+
+    # Individual Memory alert
+    if memory > 80:
+        print("ALERT: Memory usage is critically high!")
+
+    # Individual Disk alert
+    if disk > 80:
+        print("ALERT: Disk usage is critically high!")
+
+
+# Application entry point
 if __name__ == "__main__":
     check_server_health()
+    print("\nMonitoring completed successfully!")
